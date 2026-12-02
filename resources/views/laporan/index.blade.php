@@ -190,7 +190,7 @@
                         </span>
                     </td>
                     <td data-l="Faktor Risiko">
-                        <div class="sub">{{ collect($i->faktor_risiko)->pluck('label')->implode(', ') ?: '—' }}</div>
+                        <div class="sub">{{ collect($i->faktor_risiko)->pluck('label')->implode(', ') ?: '-' }}</div>
                     </td>
                 </tr>
             @empty

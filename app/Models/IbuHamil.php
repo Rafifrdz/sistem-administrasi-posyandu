@@ -22,18 +22,18 @@ class IbuHamil extends Model
     ];
 
     protected $casts = [
-        'tanggal_lahir'       => 'date',
-        'hpht'                => 'date',
-        'hpl'                 => 'date',
-        'pernah_sesar'        => 'boolean',
-        'pernah_keguguran'    => 'boolean',
-        'pernah_preeklamsia'  => 'boolean',
+        'tanggal_lahir' => 'date',
+        'hpht' => 'date',
+        'hpl' => 'date',
+        'pernah_sesar' => 'boolean',
+        'pernah_keguguran' => 'boolean',
+        'pernah_preeklamsia' => 'boolean',
         'pernah_lahir_tindakan' => 'boolean',
-        'tinggi_badan'        => 'float',
-        'berat_pra_hamil'     => 'float',
-        'imt_pra_hamil'       => 'float',
-        'lila_pra_hamil'      => 'float',
-        'jarak_hamil_tahun'   => 'float',
+        'tinggi_badan' => 'float',
+        'berat_pra_hamil' => 'float',
+        'imt_pra_hamil' => 'float',
+        'lila_pra_hamil' => 'float',
+        'jarak_hamil_tahun' => 'float',
     ];
 
     /**
@@ -54,12 +54,12 @@ class IbuHamil extends Model
             }
 
             $kspr = app(KsprService::class)->hitung($ibu);
-            $ibu->skor_kspr        = $kspr['skor'];
-            $ibu->kategori_risiko  = $kspr['kategori'];
+            $ibu->skor_kspr = $kspr['skor'];
+            $ibu->kategori_risiko = $kspr['kategori'];
         });
     }
 
-    /* ── Relasi ─────────────────────────────────── */
+    // Relasi
 
     public function kunjungan()
     {
@@ -71,7 +71,7 @@ class IbuHamil extends Model
         return $this->hasOne(KunjunganAnc::class)->latestOfMany('tanggal');
     }
 
-    /* ── Scope ──────────────────────────────────── */
+    // Scope
 
     public function scopeAktif(Builder $q): Builder
     {
@@ -96,7 +96,7 @@ class IbuHamil extends Model
         });
     }
 
-    /* ── Turunan kehamilan ──────────────────────── */
+    // Turunan kehamilan
 
     public function getUmurAttribute(): int
     {
@@ -120,7 +120,7 @@ class IbuHamil extends Model
 
     public function getHplLabelAttribute(): string
     {
-        return $this->hpl ? Carbon::parse($this->hpl)->translatedFormat('d F Y') : '—';
+        return $this->hpl ? Carbon::parse($this->hpl)->translatedFormat('d F Y') : '-';
     }
 
     public function getSisaHariAttribute(): ?int
@@ -139,7 +139,7 @@ class IbuHamil extends Model
         return $this->lila_pra_hamil !== null && (float) $this->lila_pra_hamil < 23.5;
     }
 
-    /* ── Status risiko ──────────────────────────── */
+    // Status risiko
 
     public function getKategoriRisikoLabelAttribute(): string
     {
@@ -151,7 +151,7 @@ class IbuHamil extends Model
         return app(KsprService::class)->hitung($this)['faktor'];
     }
 
-    /* ── Status ANC ─────────────────────────────── */
+    // Status ANC
 
     public function getJumlahKunjunganAttribute(): int
     {
@@ -184,13 +184,13 @@ class IbuHamil extends Model
     public function getStatusAncAttribute(): string
     {
         $kehamilan = app(KehamilanService::class);
-        $status    = $kehamilan->statusAncPerTrimester($this->anc_per_trimester);
+        $status = $kehamilan->statusAncPerTrimester($this->anc_per_trimester);
 
         $target = 0;
         $dicapai = 0;
         foreach ($status as $trimester => $row) {
             if ($trimester <= $this->trimester) {
-                $target  += $row['target'];
+                $target += $row['target'];
                 $dicapai += $row['dicapai'];
             }
         }
@@ -207,7 +207,7 @@ class IbuHamil extends Model
         return match ($this->status_anc) {
             'sesuai' => 'Sesuai jadwal',
             'kurang' => 'Kurang dari target',
-            default  => 'Belum pernah ANC',
+            default => 'Belum pernah ANC',
         };
     }
 
@@ -226,7 +226,7 @@ class IbuHamil extends Model
         }
 
         $interval = app(KehamilanService::class)->intervalKunjunganBerikutnya($this->usia_kehamilan);
-        $batas    = Carbon::parse($terakhir->tanggal)->addWeeks($interval)->addDays(7);
+        $batas = Carbon::parse($terakhir->tanggal)->addWeeks($interval)->addDays(7);
 
         return now()->startOfDay()->greaterThan($batas);
     }
@@ -234,10 +234,10 @@ class IbuHamil extends Model
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
-            'aktif'  => 'Aktif',
+            'aktif' => 'Aktif',
             'selesai' => 'Selesai',
-            'rujuk'  => 'Dirujuk',
-            default  => $this->status,
+            'rujuk' => 'Dirujuk',
+            default => $this->status,
         };
     }
 

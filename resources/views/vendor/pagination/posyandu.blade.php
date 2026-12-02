@@ -1,4 +1,4 @@
-{{-- Pagination kustom — dipakai lewat Paginator::defaultView('pagination.posyandu') --}}
+{{-- Pagination kustom - dipakai lewat Paginator::defaultView('pagination.posyandu') --}}
 @if ($paginator->hasPages())
     <div class="pagination-info">
         Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} data

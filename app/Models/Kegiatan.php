@@ -20,11 +20,11 @@ class Kegiatan extends Model
     ];
 
     public const JENIS = [
-        'posyandu_rutin'  => 'Pemeriksaan ANC Rutin',
+        'posyandu_rutin' => 'Pemeriksaan ANC Rutin',
         'kelas_ibu_hamil' => 'Kelas Ibu Hamil',
         'kunjungan_rumah' => 'Kunjungan Rumah',
-        'usg'             => 'Pemeriksaan USG',
-        'skrining'        => 'Skrining Risiko & Lab',
+        'usg' => 'Pemeriksaan USG',
+        'skrining' => 'Skrining Risiko & Lab',
     ];
 
     public function kunjungan()
@@ -51,26 +51,26 @@ class Kegiatan extends Model
     {
         return $this->trimester_target === 'semua'
             ? 'Semua trimester'
-            : 'Trimester ' . $this->trimester_target;
+            : 'Trimester '.$this->trimester_target;
     }
 
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
             'terjadwal' => 'Terjadwal',
-            'selesai'   => 'Selesai',
+            'selesai' => 'Selesai',
             'dibatalkan' => 'Dibatalkan',
-            default     => $this->status,
+            default => $this->status,
         };
     }
 
     public function getTanggalLabelAttribute(): string
     {
-        return $this->tanggal ? Carbon::parse($this->tanggal)->translatedFormat('l, d F Y') : '—';
+        return $this->tanggal ? Carbon::parse($this->tanggal)->translatedFormat('l, d F Y') : '-';
     }
 
     public function getJamLabelAttribute(): string
     {
-        return substr((string) $this->jam_mulai, 0, 5) . ' – ' . substr((string) $this->jam_selesai, 0, 5);
+        return substr((string) $this->jam_mulai, 0, 5).' – '.substr((string) $this->jam_selesai, 0, 5);
     }
 }

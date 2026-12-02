@@ -19,25 +19,25 @@ class KunjunganAnc extends Model
     ];
 
     protected $casts = [
-        'tanggal'    => 'date',
+        'tanggal' => 'date',
         'tanda_bahaya' => 'array',
-        'berat_badan'  => 'float',
-        'lila'         => 'float',
-        'tfu'          => 'float',
-        'hb'           => 'float',
+        'berat_badan' => 'float',
+        'lila' => 'float',
+        'tfu' => 'float',
+        'hb' => 'float',
     ];
 
     /** Daftar tanda bahaya kehamilan yang dipantau (Buku KIA). */
     public const TANDA_BAHAYA = [
-        'perdarahan'      => 'Perdarahan dari jalan lahir',
-        'sakit_kepala'    => 'Sakit kepala hebat / pandangan kabur',
-        'bengkak'         => 'Bengkak pada kaki, tangan, wajah',
-        'demam'           => 'Demam tinggi',
+        'perdarahan' => 'Perdarahan dari jalan lahir',
+        'sakit_kepala' => 'Sakit kepala hebat / pandangan kabur',
+        'bengkak' => 'Bengkak pada kaki, tangan, wajah',
+        'demam' => 'Demam tinggi',
         'mual_berlebihan' => 'Mual muntah berlebihan',
-        'gerak_bayi'      => 'Gerakan bayi berkurang',
-        'ketuban'         => 'Ketuban pecah dini',
-        'kejang'          => 'Kejang',
-        'sesak'           => 'Sesak napas',
+        'gerak_bayi' => 'Gerakan bayi berkurang',
+        'ketuban' => 'Ketuban pecah dini',
+        'kejang' => 'Kejang',
+        'sesak' => 'Sesak napas',
     ];
 
     public function ibuHamil()
@@ -55,22 +55,22 @@ class KunjunganAnc extends Model
         return $this->belongsTo(User::class, 'petugas_id');
     }
 
-    /* ── Label & indikator klinis ───────────────── */
+    // Label & indikator klinis
 
     public function getLabelKunjunganAttribute(): string
     {
-        return 'K' . $this->kunjungan_ke;
+        return 'K'.$this->kunjungan_ke;
     }
 
     public function getTanggalLabelAttribute(): string
     {
-        return $this->tanggal ? Carbon::parse($this->tanggal)->translatedFormat('d M Y') : '—';
+        return $this->tanggal ? Carbon::parse($this->tanggal)->translatedFormat('d M Y') : '-';
     }
 
     public function getTensiLabelAttribute(): string
     {
         if (! $this->tensi_sistolik || ! $this->tensi_diastolik) {
-            return '—';
+            return '-';
         }
 
         return "{$this->tensi_sistolik}/{$this->tensi_diastolik} mmHg";
@@ -132,19 +132,19 @@ class KunjunganAnc extends Model
     public function getPresentasiLabelAttribute(): string
     {
         return match ($this->presentasi_janin) {
-            'kepala'  => 'Kepala',
+            'kepala' => 'Kepala',
             'sungsang' => 'Sungsang',
             'lintang' => 'Lintang',
-            default   => 'Belum tentu',
+            default => 'Belum tentu',
         };
     }
 
     public function getStatusRujukanLabelAttribute(): string
     {
         return match ($this->status_rujukan) {
-            'puskesmas'    => 'Dirujuk ke Puskesmas',
-            'rumah_sakit'  => 'Dirujuk ke Rumah Sakit',
-            default        => 'Tidak dirujuk',
+            'puskesmas' => 'Dirujuk ke Puskesmas',
+            'rumah_sakit' => 'Dirujuk ke Rumah Sakit',
+            default => 'Tidak dirujuk',
         };
     }
 

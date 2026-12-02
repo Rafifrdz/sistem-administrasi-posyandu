@@ -1,6 +1,6 @@
-# Sistem Administrasi Posyandu — Fokus Ibu Hamil
+# Sistem Administrasi Posyandu - Fokus Ibu Hamil
 
-> Proyek Akhir mata kuliah Pemrograman Web — Kelas B
+> Proyek Akhir mata kuliah Pemrograman Web - Kelas B
 > Program Studi Teknologi Informasi, Fakultas Ilmu Komputer, Universitas Brawijaya
 
 Aplikasi web untuk memantau kehamilan di posyandu: mencatat data ibu hamil, menghitung usia kehamilan dan taksiran persalinan, menilai risiko kehamilan, serta merekam hasil pemeriksaan ANC sesuai standar 10T.
@@ -15,7 +15,7 @@ Aplikasi ini memindahkan seluruh proses itu ke satu basis data terpusat, dengan 
 
 ## Dasar acuan
 
-Sistem ini tidak mengarang aturan sendiri — semua perhitungan dan alur mengikuti standar Kementerian Kesehatan:
+Sistem ini tidak mengarang aturan sendiri - semua perhitungan dan alur mengikuti standar Kementerian Kesehatan:
 
 | Acuan | Isi |
 |---|---|
@@ -33,7 +33,7 @@ Sistem ini tidak mengarang aturan sendiri — semua perhitungan dan alur mengiku
 | Data Ibu Hamil | Daftar dengan pencarian nama/NIK/suami, filter trimester dan kategori risiko |
 | Pendaftaran Ibu Hamil | Form lengkap: identitas, HPHT, GPA, antropometri pra-hamil, riwayat obstetri |
 | Kartu Ibu | Halaman detail: usia kehamilan, HPL, skor KSPR beserta faktornya, kecukupan ANC per trimester, grafik kenaikan berat badan, riwayat kunjungan |
-| Jadwal Kegiatan | Pemeriksaan ANC rutin, kelas ibu hamil, USG, kunjungan rumah, skrining — dengan sasaran trimester |
+| Jadwal Kegiatan | Pemeriksaan ANC rutin, kelas ibu hamil, USG, kunjungan rumah, skrining - dengan sasaran trimester |
 | Kunjungan ANC | Pencatatan 10T lengkap; usia kehamilan dan kode K1–K6 dihitung otomatis |
 | Peringatan Klinis | Otomatis menandai hipertensi (≥140/90), anemia (Hb <11), KEK (LiLA <23,5), DJJ abnormal, proteinuria |
 | Laporan | Cakupan K1–K6, rekap bulanan, distribusi risiko, daftar ibu risiko tinggi, siap cetak |
@@ -41,20 +41,20 @@ Sistem ini tidak mengarang aturan sendiri — semua perhitungan dan alur mengiku
 
 ### Perhitungan otomatis
 
-- **Usia kehamilan** — `floor((hari ini − HPHT) / 7)` minggu
-- **Taksiran persalinan** — HPHT + 280 hari (rumus Naegele)
-- **Trimester** — ≤12 minggu TM1 · 13–27 TM2 · ≥28 TM3
-- **IMT pra-hamil** — BB / (TB/100)²
-- **Skor KSPR** — 10 faktor ibu + 4 faktor temuan kunjungan → KRR ≤4 · KRT 6–10 · KRST ≥12
-- **Status ANC** — dibandingkan dengan target kumulatif per trimester
+- **Usia kehamilan** - `floor((hari ini − HPHT) / 7)` minggu
+- **Taksiran persalinan** - HPHT + 280 hari (rumus Naegele)
+- **Trimester** - ≤12 minggu TM1 · 13–27 TM2 · ≥28 TM3
+- **IMT pra-hamil** - BB / (TB/100)²
+- **Skor KSPR** - 10 faktor ibu + 4 faktor temuan kunjungan → KRR ≤4 · KRT 6–10 · KRST ≥12
+- **Status ANC** - dibandingkan dengan target kumulatif per trimester
 
 ## Teknologi
 
-- **Laravel 12** — MVC, routing, Eloquent, migrasi, autentikasi sesi, validasi server-side
-- **PHP 8.4** — logika aplikasi dan perhitungan kebidanan
-- **MySQL** — basis data relasional utama
-- **Blade + CSS + JavaScript** — tampilan responsif hingga 720 px, grafik SVG, panel modal
-- **PHPUnit** — 46 uji otomatis (157 asersi)
+- **Laravel 12** - MVC, routing, Eloquent, migrasi, autentikasi sesi, validasi server-side
+- **PHP 8.4** - logika aplikasi dan perhitungan kebidanan
+- **MySQL** - basis data relasional utama
+- **Blade + CSS + JavaScript** - tampilan responsif hingga 720 px, grafik SVG, panel modal
+- **PHPUnit** - 46 uji otomatis (157 asersi)
 
 ## Menjalankan secara lokal
 
@@ -94,7 +94,7 @@ Buka <http://127.0.0.1:8000>.
 | `bidan` | `bidan123` | Bidan Desa |
 | `admin` | `admin123` | Administrator |
 
-Data contoh berisi 20 ibu hamil pada berbagai trimester, 10 jadwal kegiatan, dan 51 catatan kunjungan ANC — termasuk kasus risiko rendah, tinggi, sangat tinggi, KEK, anemia, dan hipertensi.
+Data contoh berisi 20 ibu hamil pada berbagai trimester, 10 jadwal kegiatan, dan 51 catatan kunjungan ANC - termasuk kasus risiko rendah, tinggi, sangat tinggi, KEK, anemia, dan hipertensi.
 
 ## Struktur basis data
 
@@ -122,12 +122,12 @@ Data contoh berisi 20 ibu hamil pada berbagai trimester, 10 jadwal kegiatan, dan
 php artisan test
 ```
 
-46 uji otomatis, 157 asersi — mencakup CRUD ibu hamil, pencatatan kunjungan ANC, perhitungan usia kehamilan/HPL/IMT, penilaian skor KSPR, deteksi peringatan klinis, dan autentikasi.
+46 uji otomatis, 157 asersi - mencakup CRUD ibu hamil, pencatatan kunjungan ANC, perhitungan usia kehamilan/HPL/IMT, penilaian skor KSPR, deteksi peringatan klinis, dan autentikasi.
 
 ## Dokumentasi
 
-- `KELOMPOK 6_LAPORAN PROJECT AKHIR_PAW.pdf` — laporan akhir sesuai template mata kuliah
-- `PERBANDINGAN - Laporan Lama vs Laporan Baru.pdf` — perbandingan dengan dokumen analisis sebelumnya
+- `KELOMPOK 6_LAPORAN PROJECT AKHIR_PAW.pdf` - laporan akhir sesuai template mata kuliah
+- `PERBANDINGAN - Laporan Lama vs Laporan Baru.pdf` - perbandingan dengan dokumen analisis sebelumnya
 - [Desain antarmuka di Figma](https://www.figma.com/design/A5CKXaB1DekO0Ykk4j5It1/POSYANDU)
 
 ## Tim

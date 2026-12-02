@@ -53,7 +53,7 @@
 <div class="page-heading" style="margin-bottom:18px;">
     <div>
         <h2 style="margin:0;font-size:19px;color:#233c32;">Selamat datang, {{ auth()->user()?->name ?? 'Kader' }} 👋</h2>
-        <div class="sub" style="margin-top:4px;">Ringkasan pemantauan ibu hamil Posyandu Melati — {{ now()->translatedFormat('F Y') }}</div>
+        <div class="sub" style="margin-top:4px;">Ringkasan pemantauan ibu hamil Posyandu Melati - {{ now()->translatedFormat('F Y') }}</div>
     </div>
     <a href="{{ route('kunjungan.index') }}" class="btn-primary">
         <img src="/icons/plus.svg" alt="" style="width:15px;height:15px;"> Catat Kunjungan
@@ -223,7 +223,7 @@
                 <div class="activity-icon"><img src="/icons/clipboard-check.svg" alt=""></div>
                 <div class="txt">
                     <div class="t1">{{ $l->deskripsi }}</div>
-                    <div class="t2">{{ $l->meta ?? '—' }}</div>
+                    <div class="t2">{{ $l->meta ?? '-' }}</div>
                 </div>
                 <span class="sub">{{ $l->waktu }}</span>
             </div>

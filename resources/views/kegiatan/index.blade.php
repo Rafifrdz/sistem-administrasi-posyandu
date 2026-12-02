@@ -164,7 +164,7 @@
 <div class="md-overlay" id="mdDetail">
     <div class="md-box">
         <div class="md-head">
-            <div><div class="md-title" id="dtNama">—</div><div class="md-desc" id="dtJenis">—</div></div>
+            <div><div class="md-title" id="dtNama">-</div><div class="md-desc" id="dtJenis">-</div></div>
             <button type="button" class="md-close" onclick="closeModal('mdDetail')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
@@ -180,7 +180,7 @@
         <form method="POST" id="formEdit">
             @csrf @method('PUT')
             <div class="md-head">
-                <div><div class="md-title">Ubah Jadwal</div><div class="md-desc" id="edSub">—</div></div>
+                <div><div class="md-title">Ubah Jadwal</div><div class="md-desc" id="edSub">-</div></div>
                 <button type="button" class="md-close" onclick="closeModal('mdEdit')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
@@ -256,10 +256,10 @@
             ['Tanggal', d.tanggal_label], ['Waktu', d.jam],
             ['Lokasi', d.lokasi], ['Status', d.status_label],
             ['Peserta tercatat', d.jumlah_kunjungan + ' kunjungan'],
-            ['Keterangan', d.keterangan || '—'],
+            ['Keterangan', d.keterangan || '-'],
         ];
         document.getElementById('dtGrid').innerHTML = items.map(([l, v]) =>
-            `<div class="dt-item${l === 'Keterangan' ? ' full' : ''}"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '—'}</div></div>`
+            `<div class="dt-item${l === 'Keterangan' ? ' full' : ''}"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '-'}</div></div>`
         ).join('');
         openModal('mdDetail');
     }

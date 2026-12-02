@@ -18,7 +18,7 @@
     .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .stat-mini { display: flex; gap: 16px; flex-wrap: wrap; }
     .stat-mini .card { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 9px; padding: 16px; }
-    /* Kartu pencarian & filter — label di atas tiap kontrol */
+    /* Kartu pencarian & filter - label di atas tiap kontrol */
     .filter-card {
         display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;
         padding: 20px; border-radius: 14px; background: #fff;
@@ -146,7 +146,7 @@
                         <span class="tm">Trimester {{ $i->trimester }}</span>
                     </td>
                     <td data-l="HPL">
-                        <div class="nm" style="font-size:13px;">{{ $i->hpl?->translatedFormat('d M Y') ?? '—' }}</div>
+                        <div class="nm" style="font-size:13px;">{{ $i->hpl?->translatedFormat('d M Y') ?? '-' }}</div>
                         <div class="sub">
                             @if ($i->sisa_hari !== null)
                                 {{ $i->sisa_hari >= 0 ? $i->sisa_hari . ' hari lagi' : 'Sudah lewat ' . abs($i->sisa_hari) . ' hari' }}
@@ -237,7 +237,7 @@
                     <div class="form-section-title">Data Kehamilan</div>
                     <div class="fgrid">
                         <div class="fld"><label>HPHT <span class="req">*</span></label><input type="date" name="hpht" value="{{ old('hpht') }}" required>
-                            <div class="form-hint">Hari pertama haid terakhir — dasar usia kehamilan &amp; HPL</div>
+                            <div class="form-hint">Hari pertama haid terakhir - dasar usia kehamilan &amp; HPL</div>
                         </div>
                         <div class="fld"><label>Status <span class="req">*</span></label>
                             <select name="status" required>
@@ -288,8 +288,8 @@
     <div class="md-box lg">
         <div class="md-head">
             <div>
-                <div class="md-title" id="dtNama">—</div>
-                <div class="md-desc" id="dtSub">—</div>
+                <div class="md-title" id="dtNama">-</div>
+                <div class="md-desc" id="dtSub">-</div>
             </div>
             <button type="button" class="md-close" onclick="closeModal('mdDetail')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -314,7 +314,7 @@
             <div class="md-head">
                 <div>
                     <div class="md-title">Ubah Data Ibu Hamil</div>
-                    <div class="md-desc" id="edSub">—</div>
+                    <div class="md-desc" id="edSub">-</div>
                 </div>
                 <button type="button" class="md-close" onclick="closeModal('mdEdit')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -409,7 +409,7 @@
 
         document.getElementById('dtRisiko').innerHTML = `
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-                <span class="risk risk-${d.kategori_risiko.toLowerCase()}" style="font-size:11.5px;padding:5px 12px;">${d.kategori_risiko} — ${d.risiko_label}</span>
+                <span class="risk risk-${d.kategori_risiko.toLowerCase()}" style="font-size:11.5px;padding:5px 12px;">${d.kategori_risiko} - ${d.risiko_label}</span>
                 <span class="sub">Skor KSPR: <b>${d.skor_kspr}</b></span>
             </div>
             <div>${faktor}</div>`;
@@ -418,13 +418,13 @@
             ['Usia Kandungan', d.usia_label], ['Trimester', 'Trimester ' + d.trimester],
             ['HPL', d.hpl], ['GPA', d.gpa],
             ['Tinggi Badan', d.tinggi_badan + ' cm'], ['Berat Pra-Hamil', d.berat_pra_hamil + ' kg'],
-            ['IMT', d.imt + ' (' + d.imt_kategori + ')'], ['LiLA', (d.lila ?? '—') + (d.kek ? ' cm — KEK' : ' cm')],
+            ['IMT', d.imt + ' (' + d.imt_kategori + ')'], ['LiLA', (d.lila ?? '-') + (d.kek ? ' cm - KEK' : ' cm')],
             ['Golongan Darah', d.golongan_darah], ['Kunjungan ANC', d.jumlah_kunjungan + '× • ' + d.status_anc_label],
-            ['Suami', d.nama_suami || '—'], ['No. HP', d.no_hp || '—'],
-            ['Alamat', d.alamat], ['Riwayat Penyakit', d.riwayat_penyakit || '—'],
+            ['Suami', d.nama_suami || '-'], ['No. HP', d.no_hp || '-'],
+            ['Alamat', d.alamat], ['Riwayat Penyakit', d.riwayat_penyakit || '-'],
         ];
         document.getElementById('dtGrid').innerHTML = items.map(([l, v]) =>
-            `<div class="dt-item${l === 'Alamat' ? ' full' : ''}"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '—'}</div></div>`
+            `<div class="dt-item${l === 'Alamat' ? ' full' : ''}"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '-'}</div></div>`
         ).join('');
         openModal('mdDetail');
     }

@@ -509,7 +509,7 @@
                     <div class="avatar">{{ auth()->user()?->initials ?? '?' }}</div>
                     <div>
                         <div class="uname">{{ auth()->user()?->name ?? 'Tamu' }}</div>
-                        <div class="urole">{{ auth()->user()?->role_label ?? '—' }}</div>
+                        <div class="urole">{{ auth()->user()?->role_label ?? '-' }}</div>
                     </div>
                 </div>
                 <form method="POST" action="{{ route('logout') }}" style="margin:0;">

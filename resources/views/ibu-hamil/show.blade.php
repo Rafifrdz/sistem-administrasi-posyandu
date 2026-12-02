@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kartu Ibu — ' . $ibu->nama)
+@section('title', 'Kartu Ibu - ' . $ibu->nama)
 @section('breadcrumb', 'Data Ibu Hamil / Kartu Ibu')
 @section('nav-active-ibu-hamil', 'active')
 
@@ -39,7 +39,7 @@
             <h2 style="margin:0;font-size:19px;color:#233c32;">{{ $ibu->nama }}</h2>
             <div class="sub" style="margin-top:3px;">{{ $ibu->nik }} · {{ $ibu->umur }} tahun · {{ $ibu->gpa }}</div>
         </div>
-        <span class="risk risk-{{ strtolower($ibu->kategori_risiko) }}">{{ $ibu->kategori_risiko }} — {{ $ibu->kategori_risiko_label }}</span>
+        <span class="risk risk-{{ strtolower($ibu->kategori_risiko) }}">{{ $ibu->kategori_risiko }} - {{ $ibu->kategori_risiko_label }}</span>
     </div>
     <a href="{{ route('kunjungan.index', ['ibu' => $ibu->id, 'periode' => 'semua']) }}" class="btn-primary">
         <img src="/icons/plus.svg" alt="" style="width:15px;height:15px;"> Catat Kunjungan
@@ -55,7 +55,7 @@
     </div>
     <div class="card" style="text-align:center;">
         <div class="stat-label">Taksiran Persalinan</div>
-        <div class="stat-num" style="font-size:20px;margin:10px 0 2px;">{{ $ibu->hpl?->translatedFormat('d M Y') ?? '—' }}</div>
+        <div class="stat-num" style="font-size:20px;margin:10px 0 2px;">{{ $ibu->hpl?->translatedFormat('d M Y') ?? '-' }}</div>
         <div class="stat-label">
             @if ($ibu->sisa_hari !== null)
                 {{ $ibu->sisa_hari >= 0 ? $ibu->sisa_hari . ' hari lagi' : 'Sudah lewat ' . abs($ibu->sisa_hari) . ' hari' }}
@@ -79,9 +79,9 @@
             <div class="it"><div class="lb">Tinggi Badan</div><div class="vl">{{ $ibu->tinggi_badan }} cm</div></div>
             <div class="it"><div class="lb">Berat Pra-Hamil</div><div class="vl">{{ $ibu->berat_pra_hamil }} kg</div></div>
             <div class="it"><div class="lb">IMT Pra-Hamil</div><div class="vl">{{ $ibu->imt_pra_hamil }} ({{ $ibu->imt_kategori }})</div></div>
-            <div class="it"><div class="lb">LiLA Pra-Hamil</div><div class="vl">{{ $ibu->lila_pra_hamil ?? '—' }} cm {{ $ibu->kek ? '— KEK' : '' }}</div></div>
-            <div class="it"><div class="lb">Suami</div><div class="vl">{{ $ibu->nama_suami ?? '—' }}</div></div>
-            <div class="it"><div class="lb">No. HP</div><div class="vl">{{ $ibu->no_hp ?? '—' }}</div></div>
+            <div class="it"><div class="lb">LiLA Pra-Hamil</div><div class="vl">{{ $ibu->lila_pra_hamil ?? '-' }} cm {{ $ibu->kek ? '- KEK' : '' }}</div></div>
+            <div class="it"><div class="lb">Suami</div><div class="vl">{{ $ibu->nama_suami ?? '-' }}</div></div>
+            <div class="it"><div class="lb">No. HP</div><div class="vl">{{ $ibu->no_hp ?? '-' }}</div></div>
             <div class="it" style="grid-column:1/-1;"><div class="lb">Alamat</div><div class="vl">{{ $ibu->alamat }}</div></div>
             <div class="it" style="grid-column:1/-1;"><div class="lb">Riwayat Penyakit</div><div class="vl">{{ $ibu->riwayat_penyakit ?: 'Tidak ada' }}</div></div>
         </div>
@@ -90,7 +90,7 @@
     {{-- Risiko --}}
     <div class="card">
         <div class="card-h">
-            <div><h3>Skor Risiko (KSPR)</h3><div class="sub">Skor {{ $ibu->skor_kspr }} — {{ $ibu->kategori_risiko_label }}</div></div>
+            <div><h3>Skor Risiko (KSPR)</h3><div class="sub">Skor {{ $ibu->skor_kspr }} - {{ $ibu->kategori_risiko_label }}</div></div>
             @if ($risikoKunjungan['skor'] !== $ibu->skor_kspr)
                 <span class="sub">Dengan kunjungan terakhir: {{ $risikoKunjungan['skor'] }}</span>
             @endif
@@ -175,8 +175,8 @@
                     <td data-l="Usia">{{ $k->usia_kehamilan_minggu }} mgg <span class="sub">(TM{{ $k->trimester }})</span></td>
                     <td data-l="BB">{{ $k->berat_badan }} kg</td>
                     <td data-l="Tensi">{{ $k->tensi_label }}</td>
-                    <td data-l="TFU / DJJ">{{ $k->tfu ?? '—' }} / {{ $k->djj ?? '—' }}</td>
-                    <td data-l="Hb">{{ $k->hb ?? '—' }}</td>
+                    <td data-l="TFU / DJJ">{{ $k->tfu ?? '-' }} / {{ $k->djj ?? '-' }}</td>
+                    <td data-l="Hb">{{ $k->hb ?? '-' }}</td>
                     <td data-l="Catatan">
                         @forelse ($k->peringatan as $p)
                             <span style="display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;background:#fdf1f0;color:#b3261e;margin:1px 2px 1px 0;">{{ $p }}</span>

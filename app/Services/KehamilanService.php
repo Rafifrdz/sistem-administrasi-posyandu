@@ -29,7 +29,7 @@ class KehamilanService
         }
 
         $hpht = $this->toCarbon($hpht)->startOfDay();
-        $ref  = $ref ? $this->toCarbon($ref)->startOfDay() : now()->startOfDay();
+        $ref = $ref ? $this->toCarbon($ref)->startOfDay() : now()->startOfDay();
 
         $hari = (int) $hpht->diffInDays($ref, false);
         if ($hari < 0) {
@@ -86,7 +86,7 @@ class KehamilanService
             $imt < 18.5 => 'kurus',
             $imt < 25.0 => 'normal',
             $imt < 30.0 => 'gemuk',
-            default     => 'obesitas',
+            default => 'obesitas',
         };
     }
 
@@ -94,11 +94,11 @@ class KehamilanService
     public function kenaikanBbAnjuran(?float $imt): array
     {
         return match (true) {
-            $imt === null   => [11.5, 16.0],
-            $imt < 18.5     => [12.5, 18.0],
-            $imt < 25.0     => [11.5, 16.0],
-            $imt < 30.0     => [7.0, 11.5],
-            default         => [5.0, 9.0],
+            $imt === null => [11.5, 16.0],
+            $imt < 18.5 => [12.5, 18.0],
+            $imt < 25.0 => [11.5, 16.0],
+            $imt < 30.0 => [7.0, 11.5],
+            default => [5.0, 9.0],
         };
     }
 
@@ -124,9 +124,9 @@ class KehamilanService
         foreach (self::TARGET_ANC as $trimester => $target) {
             $dicapai = (int) ($jumlahPerTrimester[$trimester] ?? 0);
             $hasil[$trimester] = [
-                'target'  => $target,
+                'target' => $target,
                 'dicapai' => $dicapai,
-                'cukup'   => $dicapai >= $target,
+                'cukup' => $dicapai >= $target,
             ];
         }
 
@@ -145,7 +145,7 @@ class KehamilanService
     /** Label K1..K6 dari urutan kunjungan. */
     public function labelKunjungan(int $ke): string
     {
-        return 'K' . max(1, $ke);
+        return 'K'.max(1, $ke);
     }
 
     private function toCarbon(CarbonInterface|string $value): Carbon

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    // Tampilkan halaman login (kalau sudah login langsung ke dashboard)
     public function showLogin()
     {
         if (Auth::check()) {
@@ -16,6 +17,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    // Proses login memakai username dan password
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -32,7 +34,7 @@ class AuthController extends Controller
 
             return redirect()
                 ->intended(route('dashboard'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->name . '.');
+                ->with('success', 'Selamat datang, '.Auth::user()->name.'.');
         }
 
         return back()
@@ -40,6 +42,7 @@ class AuthController extends Controller
             ->onlyInput('username');
     }
 
+    // Keluar dari sistem dan hapus session
     public function logout(Request $request)
     {
         Auth::logout();

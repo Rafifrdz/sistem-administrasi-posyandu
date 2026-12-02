@@ -93,7 +93,7 @@
                         <div class="cell">
                             <div class="av">{{ strtoupper(mb_substr($k->ibuHamil?->nama ?? '?', 0, 1)) }}</div>
                             <div>
-                                <div class="nm">{{ $k->ibuHamil?->nama ?? '—' }}</div>
+                                <div class="nm">{{ $k->ibuHamil?->nama ?? '-' }}</div>
                                 <div class="sub mono">{{ $k->ibuHamil?->nik }}</div>
                             </div>
                         </div>
@@ -103,15 +103,15 @@
                         <div class="sub">{{ $k->usia_kehamilan_minggu }} minggu · <span class="tm-badge">TM{{ $k->trimester }}</span></div>
                     </td>
                     <td data-l="Antropometri">
-                        <div class="vital">BB {{ $k->berat_badan ?? '—' }} kg</div>
-                        <div class="sub">LiLA {{ $k->lila ?? '—' }} cm @if($k->kek) · <span style="color:#8a6a2a;font-weight:700;">KEK</span> @endif</div>
+                        <div class="vital">BB {{ $k->berat_badan ?? '-' }} kg</div>
+                        <div class="sub">LiLA {{ $k->lila ?? '-' }} cm @if($k->kek) · <span style="color:#8a6a2a;font-weight:700;">KEK</span> @endif</div>
                     </td>
                     <td data-l="Tanda Vital">
                         <div class="vital">{{ $k->tensi_label }}</div>
-                        <div class="sub">TFU {{ $k->tfu ?? '—' }} · DJJ {{ $k->djj ?? '—' }}</div>
+                        <div class="sub">TFU {{ $k->tfu ?? '-' }} · DJJ {{ $k->djj ?? '-' }}</div>
                     </td>
                     <td data-l="Lab & Suplemen">
-                        <div class="vital">Hb {{ $k->hb ?? '—' }}</div>
+                        <div class="vital">Hb {{ $k->hb ?? '-' }}</div>
                         <div class="sub">Protein {{ $k->protein_urin }} · Fe {{ $k->tablet_fe }}</div>
                     </td>
                     <td data-l="Catatan">
@@ -175,7 +175,7 @@
                     <div class="fld full">
                         <label>Ibu Hamil <span class="req">*</span></label>
                         <select name="ibu_hamil_id" id="ctIbu" required onchange="hitungUsia()">
-                            <option value="">— pilih ibu hamil —</option>
+                            <option value="">- pilih ibu hamil -</option>
                             @foreach ($ibuList as $ib)
                                 <option value="{{ $ib->id }}" data-hpht="{{ optional($ib->hpht)->format('Y-m-d') }}">{{ $ib->nama }}</option>
                             @endforeach
@@ -185,7 +185,7 @@
                     <div class="fld"><label>Tanggal Kunjungan <span class="req">*</span></label><input type="date" name="tanggal" value="{{ now()->toDateString() }}" required></div>
                     <div class="fld"><label>Kegiatan (opsional)</label>
                         <select name="kegiatan_id">
-                            <option value="">— tidak terkait kegiatan —</option>
+                            <option value="">- tidak terkait kegiatan -</option>
                             @foreach ($kegiatanList as $kg)
                                 <option value="{{ $kg->id }}">{{ $kg->nama }}</option>
                             @endforeach
@@ -194,7 +194,7 @@
                 </div>
 
                 <div class="form-section">
-                    <div class="form-section-title">10T — Antropometri &amp; Tanda Vital</div>
+                    <div class="form-section-title">10T - Antropometri &amp; Tanda Vital</div>
                     <div class="fgrid">
                         <div class="fld"><label>Berat Badan (kg) <span class="req">*</span></label><input type="number" name="berat_badan" id="ctBb" step="0.1" min="25" max="150" required oninput="cekVital()"></div>
                         <div class="fld"><label>LiLA (cm)</label><input type="number" name="lila" step="0.1" min="10" max="50" oninput="cekKek(this.value)"></div>
@@ -215,7 +215,7 @@
                 </div>
 
                 <div class="form-section">
-                    <div class="form-section-title">10T — Laboratorium &amp; Suplemen</div>
+                    <div class="form-section-title">10T - Laboratorium &amp; Suplemen</div>
                     <div class="fgrid">
                         <div class="fld"><label>Hemoglobin (g/dL)</label><input type="number" name="hb" id="ctHb" step="0.1" min="3" max="20" oninput="cekVital()"></div>
                         <div class="fld"><label>Protein Urin <span class="req">*</span></label>
@@ -274,8 +274,8 @@
     <div class="md-box lg">
         <div class="md-head">
             <div>
-                <div class="md-title" id="dtJudul">—</div>
-                <div class="md-desc" id="dtSub">—</div>
+                <div class="md-title" id="dtJudul">-</div>
+                <div class="md-desc" id="dtSub">-</div>
             </div>
             <button type="button" class="md-close" onclick="closeModal('mdDetail')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -299,7 +299,7 @@
             <div class="md-head">
                 <div>
                     <div class="md-title">Ubah Catatan Kunjungan</div>
-                    <div class="md-desc" id="edSub">—</div>
+                    <div class="md-desc" id="edSub">-</div>
                 </div>
                 <button type="button" class="md-close" onclick="closeModal('mdEdit')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -406,8 +406,8 @@
         const hb  = +document.getElementById('ctHb').value || 0;
         const djj = +document.getElementById('ctDjj').value || 0;
         const w = [];
-        if (sis >= 140 || dia >= 90) w.push('⚠ Tekanan darah tinggi — curiga hipertensi/preeklamsia');
-        if (hb && hb < 11) w.push('⚠ Anemia — Hb di bawah 11 g/dL');
+        if (sis >= 140 || dia >= 90) w.push('⚠ Tekanan darah tinggi - curiga hipertensi/preeklamsia');
+        if (hb && hb < 11) w.push('⚠ Anemia - Hb di bawah 11 g/dL');
         if (djj && (djj < 120 || djj > 160)) w.push('⚠ DJJ di luar rentang normal 120–160 bpm');
         const box = document.getElementById('ctWarn');
         box.innerHTML = w.join('<br>');
@@ -417,7 +417,7 @@
     function cekKek(v) {
         const box = document.getElementById('ctWarn');
         if (v && +v < 23.5) {
-            box.innerHTML = '⚠ LiLA di bawah 23,5 cm — Kurang Energi Kronik (KEK)';
+            box.innerHTML = '⚠ LiLA di bawah 23,5 cm - Kurang Energi Kronik (KEK)';
             box.classList.add('show');
         } else {
             cekVital();
@@ -427,7 +427,7 @@
     function bukaDetail(id) {
         const d = KUNJUNGAN[id];
         if (!d) return;
-        document.getElementById('dtJudul').textContent = d.ibu + ' — ' + d.label;
+        document.getElementById('dtJudul').textContent = d.ibu + ' - ' + d.label;
         document.getElementById('dtSub').textContent = d.tanggal_label + ' · ' + d.usia + ' minggu · Trimester ' + d.trimester;
 
         document.getElementById('dtWarn').innerHTML = (d.peringatan && d.peringatan.length)
@@ -435,23 +435,23 @@
             : '<span class="flag flag-green">Semua indikator dalam batas normal</span>';
 
         const items = [
-            ['Berat Badan', d.berat_badan ? d.berat_badan + ' kg' : '—'],
-            ['LiLA', d.lila ? d.lila + ' cm' : '—'],
+            ['Berat Badan', d.berat_badan ? d.berat_badan + ' kg' : '-'],
+            ['LiLA', d.lila ? d.lila + ' cm' : '-'],
             ['Tekanan Darah', d.tensi],
-            ['TFU', d.tfu ? d.tfu + ' cm' : '—'],
-            ['DJJ', d.djj ? d.djj + ' bpm' : '—'],
+            ['TFU', d.tfu ? d.tfu + ' cm' : '-'],
+            ['DJJ', d.djj ? d.djj + ' bpm' : '-'],
             ['Presentasi Janin', d.presentasi],
-            ['Hemoglobin', d.hb ? d.hb + ' g/dL' : '—'],
+            ['Hemoglobin', d.hb ? d.hb + ' g/dL' : '-'],
             ['Protein Urin', d.protein_urin],
             ['Tablet Fe', d.tablet_fe + ' butir'],
             ['Imunisasi TT', d.imunisasi_tt],
             ['Tindak Lanjut', d.rujukan],
-            ['Petugas', d.petugas || '—'],
-            ['Keluhan', d.keluhan || '—'],
-            ['Diagnosa', d.diagnosa || '—'],
+            ['Petugas', d.petugas || '-'],
+            ['Keluhan', d.keluhan || '-'],
+            ['Diagnosa', d.diagnosa || '-'],
         ];
         document.getElementById('dtGrid').innerHTML = items.map(([l, v]) =>
-            `<div class="dt-item"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '—'}</div></div>`
+            `<div class="dt-item"><div class="dt-lbl">${l}</div><div class="dt-val">${v ?? '-'}</div></div>`
         ).join('');
         openModal('mdDetail');
     }
@@ -473,7 +473,7 @@
 
     function bukaHapus(id, nama, label) {
         document.getElementById('formHapus').action = BASE + '/' + id;
-        document.getElementById('hpInfo').textContent = nama + ' — ' + label;
+        document.getElementById('hpInfo').textContent = nama + ' - ' + label;
         openModal('mdHapus');
     }
 

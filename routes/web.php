@@ -8,7 +8,7 @@ use App\Http\Controllers\KunjunganAncController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
-/* ── Autentikasi (hanya untuk tamu) ─────────────────── */
+// Autentikasi (hanya untuk tamu)
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->name('login.attempt');
@@ -18,7 +18,7 @@ Route::post('logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-/* ── Aplikasi (wajib masuk) ─────────────────────────── */
+// Aplikasi (wajib masuk)
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 

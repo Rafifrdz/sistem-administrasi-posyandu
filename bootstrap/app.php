@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Di belakang tunnel/proxy (Cloudflare, ngrok, hosting) agar Laravel
-        // tahu request aslinya https — kalau tidak, redirect & aset bisa gagal.
+        // tahu request aslinya https - kalau tidak, redirect & aset bisa gagal.
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

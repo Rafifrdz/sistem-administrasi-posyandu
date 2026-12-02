@@ -22,7 +22,8 @@ class User extends Authenticatable
     {
         $kata = preg_split('/\s+/', trim($this->name ?? ''), -1, PREG_SPLIT_NO_EMPTY) ?: ['?'];
         $ambil = count($kata) > 1 ? [$kata[0], end($kata)] : [$kata[0]];
-        return strtoupper(implode('', array_map(fn($k) => mb_substr($k, 0, 1), $ambil)));
+
+        return strtoupper(implode('', array_map(fn ($k) => mb_substr($k, 0, 1), $ambil)));
     }
 
     /** Label jabatan untuk ditampilkan di antarmuka. */

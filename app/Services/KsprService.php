@@ -7,7 +7,7 @@ use App\Models\KunjunganAnc;
 use Carbon\Carbon;
 
 /**
- * Kartu Skor Poedji Rochjati (KSPR) — deteksi dini risiko kehamilan.
+ * Kartu Skor Poedji Rochjati (KSPR) - deteksi dini risiko kehamilan.
  *
  * Skor dihitung dari dua lapis:
  *  1. Faktor pada data ibu (umur, tinggi badan, riwayat obstetri, ...)
@@ -22,24 +22,24 @@ class KsprService
 {
     /** Faktor risiko yang dinilai dari data ibu. */
     public const FAKTOR_IBU = [
-        'umur_muda'        => ['label' => 'Umur ≤ 16 tahun', 'skor' => 4],
-        'umur_tua'         => ['label' => 'Umur ≥ 35 tahun', 'skor' => 4],
-        'tb_pendek'        => ['label' => 'Tinggi badan ≤ 145 cm', 'skor' => 4],
-        'jarak_dekat'      => ['label' => 'Jarak kehamilan ≤ 2 tahun', 'skor' => 4],
-        'anak_banyak'      => ['label' => 'Jumlah anak ≥ 4', 'skor' => 4],
+        'umur_muda' => ['label' => 'Umur ≤ 16 tahun', 'skor' => 4],
+        'umur_tua' => ['label' => 'Umur ≥ 35 tahun', 'skor' => 4],
+        'tb_pendek' => ['label' => 'Tinggi badan ≤ 145 cm', 'skor' => 4],
+        'jarak_dekat' => ['label' => 'Jarak kehamilan ≤ 2 tahun', 'skor' => 4],
+        'anak_banyak' => ['label' => 'Jumlah anak ≥ 4', 'skor' => 4],
         'pernah_keguguran' => ['label' => 'Riwayat keguguran', 'skor' => 4],
-        'lahir_tindakan'   => ['label' => 'Riwayat persalinan dengan tindakan', 'skor' => 4],
-        'penyakit_berat'   => ['label' => 'Riwayat penyakit penyerta', 'skor' => 4],
-        'pernah_sesar'     => ['label' => 'Riwayat operasi sesar', 'skor' => 8],
-        'preeklamsia'      => ['label' => 'Riwayat preeklamsia/eklampsia', 'skor' => 8],
+        'lahir_tindakan' => ['label' => 'Riwayat persalinan dengan tindakan', 'skor' => 4],
+        'penyakit_berat' => ['label' => 'Riwayat penyakit penyerta', 'skor' => 4],
+        'pernah_sesar' => ['label' => 'Riwayat operasi sesar', 'skor' => 8],
+        'preeklamsia' => ['label' => 'Riwayat preeklamsia/eklampsia', 'skor' => 8],
     ];
 
     /** Faktor risiko yang muncul pada saat kunjungan. */
     public const FAKTOR_KUNJUNGAN = [
-        'sungsang'    => ['label' => 'Presentasi sungsang', 'skor' => 8],
-        'lintang'     => ['label' => 'Presentasi lintang', 'skor' => 12],
+        'sungsang' => ['label' => 'Presentasi sungsang', 'skor' => 8],
+        'lintang' => ['label' => 'Presentasi lintang', 'skor' => 12],
         'proteinuria' => ['label' => 'Protein urin ≥ +2', 'skor' => 8],
-        'perdarahan'  => ['label' => 'Perdarahan', 'skor' => 8],
+        'perdarahan' => ['label' => 'Perdarahan', 'skor' => 8],
     ];
 
     /** Hitung skor dari data ibu saja. */
@@ -64,27 +64,27 @@ class KsprService
     {
         return match (true) {
             $skor >= 12 => 'KRST',
-            $skor >= 6  => 'KRT',
-            default     => 'KRR',
+            $skor >= 6 => 'KRT',
+            default => 'KRR',
         };
     }
 
     public function labelKategori(string $kategori): string
     {
         return match ($kategori) {
-            'KRR'  => 'Risiko Rendah',
-            'KRT'  => 'Risiko Tinggi',
+            'KRR' => 'Risiko Rendah',
+            'KRT' => 'Risiko Tinggi',
             'KRST' => 'Risiko Sangat Tinggi',
             default => $kategori,
         };
     }
 
-    /* ─────────────────────────────────────────── */
+    //  
 
     private function faktorIbu(IbuHamil $ibu): array
     {
         $faktor = [];
-        $umur   = $ibu->tanggal_lahir ? Carbon::parse($ibu->tanggal_lahir)->age : null;
+        $umur = $ibu->tanggal_lahir ? Carbon::parse($ibu->tanggal_lahir)->age : null;
 
         if ($umur !== null && $umur <= 16) {
             $faktor['umur_muda'] = true;
@@ -143,7 +143,7 @@ class KsprService
     private function susun(array $faktorAktif): array
     {
         $daftar = [];
-        $skor   = 0;
+        $skor = 0;
 
         foreach (self::FAKTOR_IBU as $kode => $meta) {
             if (isset($faktorAktif[$kode])) {
@@ -160,9 +160,9 @@ class KsprService
         }
 
         return [
-            'skor'     => $skor,
+            'skor' => $skor,
             'kategori' => $this->kategori($skor),
-            'faktor'   => $daftar,
+            'faktor' => $daftar,
         ];
     }
 
