@@ -132,9 +132,11 @@
                             <button class="act-btn" title="Ubah" onclick="bukaEdit({{ $k->id }})">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                             </button>
-                            <button class="act-btn danger" title="Hapus" onclick="bukaHapus({{ $k->id }}, '{{ addslashes($k->ibuHamil?->nama ?? '-') }}', '{{ $k->label_kunjungan }}')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
-                            </button>
+                            @if (auth()->user()->isBidan())
+                                <button class="act-btn danger" title="Hapus" onclick="bukaHapus({{ $k->id }}, '{{ addslashes($k->ibuHamil?->nama ?? '-') }}', '{{ $k->label_kunjungan }}')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                                </button>
+                            @endif
                         </div>
                     </td>
                 </tr>
@@ -200,44 +202,50 @@
                         <div class="fld"><label>LiLA (cm)</label><input type="number" name="lila" step="0.1" min="10" max="50" oninput="cekKek(this.value)"></div>
                         <div class="fld"><label>Tensi Sistolik <span class="req">*</span></label><input type="number" name="tensi_sistolik" id="ctSis" min="70" max="250" required oninput="cekVital()"></div>
                         <div class="fld"><label>Tensi Diastolik <span class="req">*</span></label><input type="number" name="tensi_diastolik" id="ctDia" min="40" max="150" required oninput="cekVital()"></div>
-                        <div class="fld"><label>TFU (cm)</label><input type="number" name="tfu" step="0.1" min="5" max="45"></div>
-                        <div class="fld"><label>DJJ (bpm)</label><input type="number" name="djj" id="ctDjj" min="60" max="220" oninput="cekDjj(this.value)"></div>
-                        <div class="fld full"><label>Presentasi Janin <span class="req">*</span></label>
-                            <select name="presentasi_janin" required>
-                                <option value="belum_tentu">Belum tentu</option>
-                                <option value="kepala">Kepala</option>
-                                <option value="sungsang">Sungsang</option>
-                                <option value="lintang">Lintang</option>
-                            </select>
-                        </div>
+                        @if (auth()->user()->isBidan())
+                            <div class="fld"><label>TFU (cm)</label><input type="number" name="tfu" step="0.1" min="5" max="45"></div>
+                            <div class="fld"><label>DJJ (bpm)</label><input type="number" name="djj" id="ctDjj" min="60" max="220" oninput="cekDjj(this.value)"></div>
+                            <div class="fld full"><label>Presentasi Janin <span class="req">*</span></label>
+                                <select name="presentasi_janin" required>
+                                    <option value="belum_tentu">Belum tentu</option>
+                                    <option value="kepala">Kepala</option>
+                                    <option value="sungsang">Sungsang</option>
+                                    <option value="lintang">Lintang</option>
+                                </select>
+                            </div>
+                        @endif
                     </div>
                     <div class="live-warn" id="ctWarn"></div>
                 </div>
 
                 <div class="form-section">
-                    <div class="form-section-title">10T - Laboratorium &amp; Suplemen</div>
+                    <div class="form-section-title">{{ auth()->user()->isBidan() ? '10T - Laboratorium & Suplemen' : 'Suplemen' }}</div>
                     <div class="fgrid">
-                        <div class="fld"><label>Hemoglobin (g/dL)</label><input type="number" name="hb" id="ctHb" step="0.1" min="3" max="20" oninput="cekVital()"></div>
-                        <div class="fld"><label>Protein Urin <span class="req">*</span></label>
-                            <select name="protein_urin" required>
-                                <option value="negatif">Negatif</option>
-                                <option value="+1">+1</option><option value="+2">+2</option>
-                                <option value="+3">+3</option><option value="+4">+4</option>
-                            </select>
-                        </div>
+                        @if (auth()->user()->isBidan())
+                            <div class="fld"><label>Hemoglobin (g/dL)</label><input type="number" name="hb" id="ctHb" step="0.1" min="3" max="20" oninput="cekVital()"></div>
+                            <div class="fld"><label>Protein Urin <span class="req">*</span></label>
+                                <select name="protein_urin" required>
+                                    <option value="negatif">Negatif</option>
+                                    <option value="+1">+1</option><option value="+2">+2</option>
+                                    <option value="+3">+3</option><option value="+4">+4</option>
+                                </select>
+                            </div>
+                        @endif
                         <div class="fld"><label>Tablet Tambah Darah (butir)</label><input type="number" name="tablet_fe" min="0" max="200" value="30"></div>
-                        <div class="fld"><label>Imunisasi TT <span class="req">*</span></label>
-                            <select name="imunisasi_tt" required>
-                                <option value="tidak">Tidak</option>
-                                <option value="TT1">TT1</option><option value="TT2">TT2</option>
-                                <option value="TT3">TT3</option><option value="TT4">TT4</option><option value="TT5">TT5</option>
-                            </select>
-                        </div>
+                        @if (auth()->user()->isBidan())
+                            <div class="fld"><label>Imunisasi TT <span class="req">*</span></label>
+                                <select name="imunisasi_tt" required>
+                                    <option value="tidak">Tidak</option>
+                                    <option value="TT1">TT1</option><option value="TT2">TT2</option>
+                                    <option value="TT3">TT3</option><option value="TT4">TT4</option><option value="TT5">TT5</option>
+                                </select>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
                 <div class="form-section">
-                    <div class="form-section-title">Tanda Bahaya &amp; Tindak Lanjut</div>
+                    <div class="form-section-title">{{ auth()->user()->isBidan() ? 'Tanda Bahaya & Tindak Lanjut' : 'Tanda Bahaya & Keluhan' }}</div>
                     <div class="fgrid">
                         <div class="fld full">
                             <label>Tanda Bahaya</label>
@@ -250,14 +258,18 @@
                             </div>
                         </div>
                         <div class="fld full"><label>Keluhan</label><input type="text" name="keluhan" placeholder="cth. pusing, mual"></div>
-                        <div class="fld full"><label>Diagnosa / Keterangan</label><input type="text" name="diagnosa" placeholder="cth. kehamilan normal"></div>
-                        <div class="fld full"><label>Tindak Lanjut <span class="req">*</span></label>
-                            <select name="status_rujukan" required>
-                                <option value="tidak">Tidak dirujuk</option>
-                                <option value="puskesmas">Rujuk ke Puskesmas</option>
-                                <option value="rumah_sakit">Rujuk ke Rumah Sakit</option>
-                            </select>
-                        </div>
+                        @if (auth()->user()->isBidan())
+                            <div class="fld full"><label>Diagnosa / Keterangan</label><input type="text" name="diagnosa" placeholder="cth. kehamilan normal"></div>
+                            <div class="fld full"><label>Tindak Lanjut <span class="req">*</span></label>
+                                <select name="status_rujukan" required>
+                                    <option value="tidak">Tidak dirujuk</option>
+                                    <option value="puskesmas">Rujuk ke Puskesmas</option>
+                                    <option value="rumah_sakit">Rujuk ke Rumah Sakit</option>
+                                </select>
+                            </div>
+                        @else
+                            <div class="fld full"><div class="form-hint">Pemeriksaan klinis (TFU, DJJ, lab, imunisasi), diagnosa, dan rujukan hanya dapat diisi oleh Bidan.</div></div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -312,39 +324,47 @@
                     <div class="fld"><label>Tensi Sistolik</label><input type="number" name="tensi_sistolik" id="edSis" required></div>
                     <div class="fld"><label>Tensi Diastolik</label><input type="number" name="tensi_diastolik" id="edDia" required></div>
                     <div class="fld"><label>LiLA (cm)</label><input type="number" name="lila" id="edLila" step="0.1"></div>
-                    <div class="fld"><label>TFU (cm)</label><input type="number" name="tfu" id="edTfu" step="0.1"></div>
-                    <div class="fld"><label>DJJ (bpm)</label><input type="number" name="djj" id="edDjj"></div>
-                    <div class="fld"><label>Hemoglobin (g/dL)</label><input type="number" name="hb" id="edHb" step="0.1"></div>
-                    <div class="fld"><label>Presentasi Janin</label>
-                        <select name="presentasi_janin" id="edPresentasi">
-                            <option value="belum_tentu">Belum tentu</option>
-                            <option value="kepala">Kepala</option>
-                            <option value="sungsang">Sungsang</option>
-                            <option value="lintang">Lintang</option>
-                        </select>
-                    </div>
-                    <div class="fld"><label>Protein Urin</label>
-                        <select name="protein_urin" id="edProtein">
-                            <option value="negatif">Negatif</option><option value="+1">+1</option>
-                            <option value="+2">+2</option><option value="+3">+3</option><option value="+4">+4</option>
-                        </select>
-                    </div>
+                    @if (auth()->user()->isBidan())
+                        <div class="fld"><label>TFU (cm)</label><input type="number" name="tfu" id="edTfu" step="0.1"></div>
+                        <div class="fld"><label>DJJ (bpm)</label><input type="number" name="djj" id="edDjj"></div>
+                        <div class="fld"><label>Hemoglobin (g/dL)</label><input type="number" name="hb" id="edHb" step="0.1"></div>
+                        <div class="fld"><label>Presentasi Janin</label>
+                            <select name="presentasi_janin" id="edPresentasi">
+                                <option value="belum_tentu">Belum tentu</option>
+                                <option value="kepala">Kepala</option>
+                                <option value="sungsang">Sungsang</option>
+                                <option value="lintang">Lintang</option>
+                            </select>
+                        </div>
+                        <div class="fld"><label>Protein Urin</label>
+                            <select name="protein_urin" id="edProtein">
+                                <option value="negatif">Negatif</option><option value="+1">+1</option>
+                                <option value="+2">+2</option><option value="+3">+3</option><option value="+4">+4</option>
+                            </select>
+                        </div>
+                    @endif
                     <div class="fld"><label>Tablet Fe (butir)</label><input type="number" name="tablet_fe" id="edFe" min="0"></div>
-                    <div class="fld"><label>Imunisasi TT</label>
-                        <select name="imunisasi_tt" id="edTt">
-                            <option value="tidak">Tidak</option><option value="TT1">TT1</option><option value="TT2">TT2</option>
-                            <option value="TT3">TT3</option><option value="TT4">TT4</option><option value="TT5">TT5</option>
-                        </select>
-                    </div>
+                    @if (auth()->user()->isBidan())
+                        <div class="fld"><label>Imunisasi TT</label>
+                            <select name="imunisasi_tt" id="edTt">
+                                <option value="tidak">Tidak</option><option value="TT1">TT1</option><option value="TT2">TT2</option>
+                                <option value="TT3">TT3</option><option value="TT4">TT4</option><option value="TT5">TT5</option>
+                            </select>
+                        </div>
+                    @endif
                     <div class="fld full"><label>Keluhan</label><input type="text" name="keluhan" id="edKeluhan"></div>
-                    <div class="fld full"><label>Diagnosa</label><input type="text" name="diagnosa" id="edDiagnosa"></div>
-                    <div class="fld full"><label>Tindak Lanjut</label>
-                        <select name="status_rujukan" id="edRujukan">
-                            <option value="tidak">Tidak dirujuk</option>
-                            <option value="puskesmas">Rujuk ke Puskesmas</option>
-                            <option value="rumah_sakit">Rujuk ke Rumah Sakit</option>
-                        </select>
-                    </div>
+                    @if (auth()->user()->isBidan())
+                        <div class="fld full"><label>Diagnosa</label><input type="text" name="diagnosa" id="edDiagnosa"></div>
+                        <div class="fld full"><label>Tindak Lanjut</label>
+                            <select name="status_rujukan" id="edRujukan">
+                                <option value="tidak">Tidak dirujuk</option>
+                                <option value="puskesmas">Rujuk ke Puskesmas</option>
+                                <option value="rumah_sakit">Rujuk ke Rumah Sakit</option>
+                            </select>
+                        </div>
+                    @else
+                        <div class="fld full"><div class="form-hint">Data klinis (TFU, DJJ, lab, imunisasi), diagnosa, dan rujukan hanya dapat diubah oleh Bidan.</div></div>
+                    @endif
                 </div>
             </div>
             <div class="md-foot">
@@ -401,10 +421,10 @@
 
     /* Peringatan langsung saat mengisi */
     function cekVital() {
-        const sis = +document.getElementById('ctSis').value || 0;
-        const dia = +document.getElementById('ctDia').value || 0;
-        const hb  = +document.getElementById('ctHb').value || 0;
-        const djj = +document.getElementById('ctDjj').value || 0;
+        const sis = +(document.getElementById('ctSis')?.value || 0);
+        const dia = +(document.getElementById('ctDia')?.value || 0);
+        const hb  = +(document.getElementById('ctHb')?.value || 0);
+        const djj = +(document.getElementById('ctDjj')?.value || 0);
         const w = [];
         if (sis >= 140 || dia >= 90) w.push('⚠ Tekanan darah tinggi - curiga hipertensi/preeklamsia');
         if (hb && hb < 11) w.push('⚠ Anemia - Hb di bawah 11 g/dL');
@@ -461,7 +481,7 @@
         if (!d) return;
         document.getElementById('formEdit').action = BASE + '/' + id;
         document.getElementById('edSub').textContent = d.ibu + ' · ' + d.label + ' · ' + d.usia + ' minggu';
-        const set = (el, v) => document.getElementById(el).value = v ?? '';
+        const set = (el, v) => { const node = document.getElementById(el); if (node) node.value = v ?? ''; };
         set('edTanggal', d.tanggal); set('edBb', d.berat_badan); set('edSis', d.tensi_sistolik);
         set('edDia', d.tensi_diastolik); set('edLila', d.lila); set('edTfu', d.tfu);
         set('edDjj', d.djj); set('edHb', d.hb); set('edProtein', d.protein_urin);

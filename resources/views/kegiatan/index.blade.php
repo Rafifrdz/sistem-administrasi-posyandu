@@ -86,9 +86,11 @@
                             <button class="act-btn" title="Ubah" onclick="bukaEdit({{ $k->id }})">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                             </button>
-                            <button class="act-btn danger" title="Hapus" onclick="bukaHapus({{ $k->id }}, '{{ addslashes($k->nama) }}')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
-                            </button>
+                            @if (auth()->user()->isBidan())
+                                <button class="act-btn danger" title="Hapus" onclick="bukaHapus({{ $k->id }}, '{{ addslashes($k->nama) }}')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                                </button>
+                            @endif
                         </div>
                     </td>
                 </tr>

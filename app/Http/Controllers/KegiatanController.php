@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ActivityLog;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
 
@@ -85,6 +84,8 @@ class KegiatanController extends Controller
     // Hapus jadwal kegiatan
     public function destroy(Kegiatan $kegiatan)
     {
+        abort_unless(auth()->user()->isBidan(), 403, 'Hanya bidan atau admin yang boleh menghapus jadwal kegiatan.');
+
         $nama = $kegiatan->nama;
         $kegiatan->delete();
 
@@ -109,17 +110,6 @@ class KegiatanController extends Controller
             'keterangan' => ['nullable', 'string', 'max:255'],
         ], [
             'jam_selesai.after' => 'Jam selesai harus lebih besar daripada jam mulai.',
-        ]);
-    }
-
-    // Catat ke log aktivitas untuk ditampilkan di dashboard
-    private function catat(string $type, string $deskripsi, ?string $meta = null): void
-    {
-        ActivityLog::create([
-            'type' => $type,
-            'deskripsi' => $deskripsi,
-            'meta' => $meta,
-            'waktu' => now()->format('H.i'),
         ]);
     }
 }

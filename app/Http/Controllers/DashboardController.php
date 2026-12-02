@@ -6,13 +6,11 @@ use App\Models\ActivityLog;
 use App\Models\IbuHamil;
 use App\Models\Kegiatan;
 use App\Models\KunjunganAnc;
-use App\Services\KehamilanService;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
-    public function __construct(private KehamilanService $kehamilan) {}
-
+    // Halaman utama dashboard: ringkasan statistik, grafik, peringatan, dan jadwal
     public function index()
     {
         $semua = IbuHamil::with('kunjungan')->get();   // eager load: cegah N+1

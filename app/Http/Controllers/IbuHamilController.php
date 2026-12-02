@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ActivityLog;
 use App\Models\IbuHamil;
 use App\Services\KehamilanService;
 use App\Services\KsprService;
@@ -11,8 +10,12 @@ use Illuminate\Validation\Rule;
 
 class IbuHamilController extends Controller
 {
-    public function __construct(private KehamilanService $kehamilan) {}
+    public function __construct(
+        private KehamilanService $kehamilan,
+        private KsprService $kspr,
+    ) {}
 
+    // Halaman daftar ibu hamil dengan pencarian, filter trimester, dan risiko
     public function index(Request $request)
     {
         $kata = $request->query('q');
@@ -128,14 +131,14 @@ class IbuHamilController extends Controller
 
         $anjuran = $this->kehamilan->kenaikanBbAnjuran($ibu->imt_pra_hamil);
         $statusAnc = $this->kehamilan->statusAncPerTrimester($ibu->anc_per_trimester);
-        $kspr = app(KsprService::class);
         $risikoKunjungan = $kunjungan->first()
-            ? $kspr->hitungDenganKunjungan($ibu, $kunjungan->first())
-            : $kspr->hitung($ibu);
+            ? $this->kspr->hitungDenganKunjungan($ibu, $kunjungan->first())
+            : $this->kspr->hitung($ibu);
 
         return view('ibu-hamil.show', compact('ibu', 'kunjungan', 'grafik', 'anjuran', 'statusAnc', 'risikoKunjungan'));
     }
 
+    // Perbarui data ibu hamil
     public function update(Request $request, IbuHamil $ibu)
     {
         $data = $this->validasi($request, $ibu->id);
@@ -148,8 +151,11 @@ class IbuHamilController extends Controller
             ->with('sukses', "Data {$ibu->nama} berhasil diperbarui.");
     }
 
+    // Hapus data ibu hamil (khusus bidan/admin)
     public function destroy(IbuHamil $ibu)
     {
+        abort_unless(auth()->user()->isBidan(), 403, 'Hanya bidan atau admin yang boleh menghapus data ibu hamil.');
+
         $nama = $ibu->nama;
         $ibu->delete();
 
@@ -159,8 +165,7 @@ class IbuHamilController extends Controller
             ->with('sukses', "Data {$nama} beserta riwayat kunjungannya telah dihapus.");
     }
 
-    //  
-
+    // Aturan validasi form tambah/ubah data ibu hamil
     private function validasi(Request $request, ?int $abaikanId = null): array
     {
         return $request->validate([
@@ -190,16 +195,6 @@ class IbuHamilController extends Controller
             'nik.digits' => 'NIK harus tepat 16 digit angka.',
             'nik.unique' => 'NIK ini sudah terdaftar pada data ibu hamil lain.',
             'hpht.before_or_equal' => 'Tanggal HPHT tidak boleh melewati hari ini.',
-        ]);
-    }
-
-    private function catat(string $type, string $deskripsi, ?string $meta = null): void
-    {
-        ActivityLog::create([
-            'type' => $type,
-            'deskripsi' => $deskripsi,
-            'meta' => $meta,
-            'waktu' => now()->format('H.i'),
         ]);
     }
 }

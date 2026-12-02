@@ -4,13 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\IbuHamil;
 use App\Models\KunjunganAnc;
-use App\Services\KehamilanService;
 use Carbon\Carbon;
 
 class LaporanController extends Controller
 {
-    public function __construct(private KehamilanService $kehamilan) {}
-
+    // Halaman rekap laporan tahunan ANC, distribusi risiko, dan kondisi klinis
     public function index()
     {
         $tahun = (int) request()->query('tahun', now()->year);

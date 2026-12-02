@@ -79,8 +79,7 @@ class KsprService
         };
     }
 
-    //  
-
+    // Hitung daftar faktor risiko yang berasal dari data ibu
     private function faktorIbu(IbuHamil $ibu): array
     {
         $faktor = [];

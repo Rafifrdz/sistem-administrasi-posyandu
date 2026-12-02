@@ -2,22 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ActivityLog;
 use App\Models\IbuHamil;
 use App\Models\Kegiatan;
 use App\Models\KunjunganAnc;
 use App\Services\KehamilanService;
-use App\Services\KsprService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class KunjunganAncController extends Controller
 {
-    public function __construct(
-        private KehamilanService $kehamilan,
-        private KsprService $kspr,
-    ) {}
+    public function __construct(private KehamilanService $kehamilan) {}
 
+    // Halaman daftar catatan kunjungan ANC dengan filter periode dan ibu
     public function index(Request $request)
     {
         $periode = $request->query('periode', 'bulan');
@@ -89,7 +85,8 @@ class KunjunganAncController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validasi($request);
+        $bolehKlinis = auth()->user()->isBidan();
+        $data = $this->validasi($request, false, $bolehKlinis);
 
         $ibu = IbuHamil::findOrFail($data['ibu_hamil_id']);
         $tanggal = Carbon::parse($data['tanggal']);
@@ -99,6 +96,14 @@ class KunjunganAncController extends Controller
         $data['trimester'] = $this->kehamilan->trimester($data['usia_kehamilan_minggu']);
         $data['petugas_id'] = auth()->id();
         $data['tanda_bahaya'] = $request->input('tanda_bahaya', []);
+
+        // Kader tidak mengisi data klinis/rujukan, pakai nilai default aman
+        if (! $bolehKlinis) {
+            $data['presentasi_janin'] = 'belum_tentu';
+            $data['protein_urin'] = 'negatif';
+            $data['imunisasi_tt'] = 'tidak';
+            $data['status_rujukan'] = 'tidak';
+        }
 
         $kunjungan = KunjunganAnc::create($data);
 
@@ -111,9 +116,12 @@ class KunjunganAncController extends Controller
 
     public function update(Request $request, KunjunganAnc $kunjungan)
     {
-        $data = $this->validasi($request, true);
+        $bolehKlinis = auth()->user()->isBidan();
+        $data = $this->validasi($request, true, $bolehKlinis);
 
-        $data['tanda_bahaya'] = $request->input('tanda_bahaya', []);
+        if ($request->has('tanda_bahaya')) {
+            $data['tanda_bahaya'] = $request->input('tanda_bahaya', []);
+        }
         $kunjungan->update($data);
 
         $this->catat('kunjungan_update', 'Memperbarui hasil kunjungan ANC',
@@ -125,6 +133,8 @@ class KunjunganAncController extends Controller
 
     public function destroy(KunjunganAnc $kunjungan)
     {
+        abort_unless(auth()->user()->isBidan(), 403, 'Hanya bidan atau admin yang boleh menghapus catatan kunjungan.');
+
         $nama = $kunjungan->ibuHamil?->nama ?? '-';
         $ke = $kunjungan->kunjungan_ke;
         $kunjungan->delete();
@@ -135,11 +145,9 @@ class KunjunganAncController extends Controller
             ->with('sukses', "Catatan kunjungan K{$ke} milik {$nama} telah dihapus.");
     }
 
-    //  
-
-    private function validasi(Request $request, bool $saatUbah = false): array
+    private function validasi(Request $request, bool $saatUbah = false, bool $bolehKlinis = true): array
     {
-        return $request->validate([
+        $aturan = [
             'ibu_hamil_id' => [$saatUbah ? 'nullable' : 'required', 'exists:ibu_hamil,id'],
             'kegiatan_id' => ['nullable', 'exists:kegiatan,id'],
             'tanggal' => ['required', 'date', 'before_or_equal:today'],
@@ -147,29 +155,27 @@ class KunjunganAncController extends Controller
             'lila' => ['nullable', 'numeric', 'min:10', 'max:50'],
             'tensi_sistolik' => ['required', 'integer', 'min:70', 'max:250'],
             'tensi_diastolik' => ['required', 'integer', 'min:40', 'max:150'],
-            'tfu' => ['nullable', 'numeric', 'min:5', 'max:45'],
-            'djj' => ['nullable', 'integer', 'min:60', 'max:220'],
-            'presentasi_janin' => ['required', 'in:kepala,sungsang,lintang,belum_tentu'],
-            'hb' => ['nullable', 'numeric', 'min:3', 'max:20'],
-            'protein_urin' => ['required', 'in:negatif,+1,+2,+3,+4'],
             'tablet_fe' => ['nullable', 'integer', 'min:0', 'max:200'],
-            'imunisasi_tt' => ['required', 'in:tidak,TT1,TT2,TT3,TT4,TT5'],
             'keluhan' => ['nullable', 'string', 'max:255'],
-            'diagnosa' => ['nullable', 'string', 'max:255'],
-            'status_rujukan' => ['required', 'in:tidak,puskesmas,rumah_sakit'],
-        ], [
+        ];
+
+        // Field klinis, lab, dan rujukan hanya boleh diisi oleh bidan atau admin
+        if ($bolehKlinis) {
+            $aturan = array_merge($aturan, [
+                'tfu' => ['nullable', 'numeric', 'min:5', 'max:45'],
+                'djj' => ['nullable', 'integer', 'min:60', 'max:220'],
+                'presentasi_janin' => ['required', 'in:kepala,sungsang,lintang,belum_tentu'],
+                'hb' => ['nullable', 'numeric', 'min:3', 'max:20'],
+                'protein_urin' => ['required', 'in:negatif,+1,+2,+3,+4'],
+                'imunisasi_tt' => ['required', 'in:tidak,TT1,TT2,TT3,TT4,TT5'],
+                'diagnosa' => ['nullable', 'string', 'max:255'],
+                'status_rujukan' => ['required', 'in:tidak,puskesmas,rumah_sakit'],
+            ]);
+        }
+
+        return $request->validate($aturan, [
             'tensi_sistolik.required' => 'Tekanan darah sistolik wajib diisi.',
             'berat_badan.required' => 'Berat badan wajib diisi.',
-        ]);
-    }
-
-    private function catat(string $type, string $deskripsi, ?string $meta = null): void
-    {
-        ActivityLog::create([
-            'type' => $type,
-            'deskripsi' => $deskripsi,
-            'meta' => $meta,
-            'waktu' => now()->format('H.i'),
         ]);
     }
 }
